@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { CopyLinkButton } from "@/components/copy-link-button";
 import { siteConfig } from "@/config/site";
 import { ThemeSwitcher } from "@/components/theme-switcher";
 
@@ -51,6 +52,7 @@ export function Hero() {
                 alt=""
                 width={258}
                 height={258}
+                unoptimized
               />
               <small>微信扫码关注「易知的 AI 地图」</small>
             </span>
@@ -155,18 +157,21 @@ export function PreparationGuide() {
       <div>
         <h2>课程文件还没有变成文字？</h2>
         <p>
-          这里将接入微信公众号教程，介绍PPT/PDF文字提取、网页课程录音和视频逐字稿的准备方法。
+          查看完整教程，学习PPT/PDF文字提取、网页课程录音和视频逐字稿的准备方法。
         </p>
       </div>
       {siteConfig.preparationGuide.url ? (
-        <a
-          className="guide-button"
-          href={siteConfig.preparationGuide.url}
-          target="_blank"
-          rel="noreferrer"
-        >
-          打开公众号教程
-        </a>
+        <div className="guide-actions">
+          <a
+            className="guide-button"
+            href={siteConfig.preparationGuide.url}
+            target="_blank"
+            rel="noreferrer"
+          >
+            直接打开教程
+          </a>
+          <CopyLinkButton url={siteConfig.preparationGuide.url} />
+        </div>
       ) : (
         <button type="button" disabled>
           {siteConfig.preparationGuide.pendingLabel}
@@ -192,8 +197,9 @@ export function SiteFooter() {
           alt="易知的 AI 地图微信公众号二维码"
           width={258}
           height={258}
+          unoptimized
         />
-        <span>微信扫码关注</span>
+        <span>微信扫码关注 · 手机端可长按识别</span>
       </div>
     </footer>
   );
