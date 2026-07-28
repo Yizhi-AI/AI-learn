@@ -1422,8 +1422,41 @@ footer {
   overflow: hidden;
 }
 
+.course-map-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 18px;
+}
+
+.course-map-heading strong {
+  color: var(--ink);
+  font-size: 11px;
+}
+
+.course-map-heading button {
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 11px;
+  border: 1px solid var(--green);
+  border-radius: 8px;
+  background: var(--green);
+  color: white;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.course-map-heading button span {
+  font-family: Georgia, serif;
+}
+
 .course-map-result summary {
   padding: 15px 18px;
+  border-top: 1px solid var(--line);
   color: var(--green);
   font-size: 11px;
   font-weight: 800;
@@ -1774,6 +1807,22 @@ footer {
   text-decoration: none;
 }
 
+.guide-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+}
+
+.guide-actions .guide-button {
+  border-color: var(--orange);
+  background: var(--orange);
+}
+
+.guide-actions .guide-copy-button {
+  cursor: pointer;
+}
+
 .site-footer {
   display: flex;
   align-items: center;
@@ -2065,6 +2114,16 @@ footer {
 
   .guide-placeholder > span {
     width: fit-content;
+  }
+
+  .guide-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .guide-actions .guide-button,
+  .guide-actions .guide-copy-button {
+    width: 100%;
   }
 
   .site-footer {

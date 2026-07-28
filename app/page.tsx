@@ -322,6 +322,17 @@ export default function Home() {
     );
   }
 
+  function downloadCourseMap() {
+    if (!courseMapSnapshot) return;
+    const subjectTitle = getSubject(subject)?.title ?? "网课";
+    downloadBlob(
+      new Blob([courseMapSnapshot.result], {
+        type: "text/markdown;charset=utf-8",
+      }),
+      `${safeFileName(subjectTitle)}-课程地图.md`,
+    );
+  }
+
   async function downloadWord() {
     if (!finalResult) return;
     setError("");
@@ -681,10 +692,18 @@ export default function Home() {
           )}
 
           {courseMapSnapshot && courseMapIsReusable && (
-            <details className="course-map-result">
-              <summary>查看系统生成的课程地图</summary>
-              <pre>{courseMapSnapshot.result}</pre>
-            </details>
+            <section className="course-map-result">
+              <div className="course-map-heading">
+                <strong>课程地图已生成</strong>
+                <button type="button" onClick={downloadCourseMap}>
+                  <span>M↓</span>下载课程地图
+                </button>
+              </div>
+              <details>
+                <summary>展开查看系统生成的课程地图</summary>
+                <pre>{courseMapSnapshot.result}</pre>
+              </details>
+            </section>
           )}
         </section>
 
