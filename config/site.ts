@@ -2,9 +2,9 @@ export const siteConfig = {
   brandName: "网课蒸馏",
   editionName: "标准版",
   preparationGuide: {
-    url: "",
+    url: "https://mp.weixin.qq.com/s/5BmyD26MxQUNGQFzvWAC5Q",
     linkLabel: "查看PPT/PDF转换和视频逐字稿准备教程",
-    pendingLabel: "公众号教程待接入",
+    pendingLabel: "打开公众号教程",
   },
   learningSystem: {
     url: "",
