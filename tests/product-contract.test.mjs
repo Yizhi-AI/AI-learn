@@ -32,6 +32,7 @@ test("结果区只保留 Word 与 Markdown 下载", async () => {
 
   assert.match(page, /下载 Word/);
   assert.match(page, /下载 Markdown/);
+  assert.match(page, /下载课程地图/);
   assert.match(page, /蒸馏成品/);
   assert.match(page, /来源线索/);
   assert.match(page, /用于回到题本或逐字稿快速核对/);
@@ -39,6 +40,21 @@ test("结果区只保留 Word 与 Markdown 下载", async () => {
   assert.doesNotMatch(page, /重新蒸馏本节/);
   assert.doesNotMatch(page, /复制全部/);
   assert.doesNotMatch(page, /navigator\.clipboard/);
+});
+
+test("公众号教程支持直接打开和复制，二维码绕过图片优化", async () => {
+  const [site, chrome, copyButton] = await Promise.all([
+    readFile(new URL("config/site.ts", root), "utf8"),
+    readFile(new URL("components/site-chrome.tsx", root), "utf8"),
+    readFile(new URL("components/copy-link-button.tsx", root), "utf8"),
+  ]);
+
+  assert.match(site, /mp\.weixin\.qq\.com\/s\/5BmyD26MxQUNGQFzvWAC5Q/);
+  assert.match(chrome, /直接打开教程/);
+  assert.match(chrome, /<CopyLinkButton/);
+  assert.match(chrome, /unoptimized/);
+  assert.match(copyButton, /navigator\.clipboard\.writeText/);
+  assert.match(copyButton, /已复制，去微信打开/);
 });
 
 test("模型调用、内置提示词和 Word 导出均已存在", async () => {
